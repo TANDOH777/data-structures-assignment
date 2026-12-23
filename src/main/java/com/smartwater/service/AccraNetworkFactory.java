@@ -30,7 +30,7 @@ public final class AccraNetworkFactory {
         WaterNetworkService service = new WaterNetworkService();
         // Build a pure in-memory topology so the exact same network can be tested independently.
         Graph demoGraph = createDemoGraph();
-        // Copy each physical vertex into the service and its SQLite-backed repository.
+        // Copy each physical vertex into the service.
         for (Node node : demoGraph.getAllNodes()) {
             service.addNode(node);
         }

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Accra Water and Flood Command Center</title>
+  <style>
+    body { margin: 0; }
+    #app { width: 100vw; height: 100vh; min-width: 1100px; min-height: 720px; }
+    #status { position: fixed; bottom: 8px; left: 8px; font: 14px sans-serif; }
+  </style>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="status">Loading the app. The first visit can take a while...</div>
+  <script>
+    (async () => {
+      const status = document.getElementById("status");
+      try {
+        await cheerpjInit({ version: 17 });
+        cheerpjCreateDisplay(-1, -1, document.getElementById("app"));
+        const folder = location.pathname.replace(/[^/]*$/, "");
+        const running = cheerpjRunJar("/app" + folder + "smartwater.jar");
+        setTimeout(() => status.remove(), 15000);
+        await running;
+      } catch (e) {
+        document.body.append(status);
+        status.textContent = "The app could not start: " + e;
+      }
+    })();
+  </script>
+</body>
+</html>

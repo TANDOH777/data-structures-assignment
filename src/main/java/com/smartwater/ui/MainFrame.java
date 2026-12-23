@@ -458,7 +458,7 @@ public class MainFrame extends JFrame {
             setModeStatus("PIPE #" + pipe.getId() + " IS ALREADY OPERATIONAL", new Color(21, 112, 82));
             return;
         }
-        // Restore the edge in both in-memory routing and persistent SQLite status.
+        // Restore the edge for in-memory routing.
         service.togglePipeBurst(pipe, false);
         // Remove a potentially stale bypass; the operator can calculate a fresh route on demand.
         canvasPanel.setPipelineReroute(null);

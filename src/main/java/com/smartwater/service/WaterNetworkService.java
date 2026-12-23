@@ -4,38 +4,32 @@ import com.smartwater.algorithms.EdmondsKarpMaxFlow;
 import com.smartwater.datastructures.Graph;
 import com.smartwater.datastructures.ReportPriorityQueue;
 import com.smartwater.model.*;
-import com.smartwater.repository.DatabaseManager;
 import java.util.*;
 /**
- * Service Layer enforcing Dual-Updates across SQLite database & in-memory graph.
+ * Service layer that manages the in-memory water network.
  */
 public class WaterNetworkService {
     private final Graph networkGraph;
     private final ReportPriorityQueue priorityQueue;
-    private final DatabaseManager dbManager;
     private final List<Tanker> tankers;
     private boolean isFloodMode;
     public WaterNetworkService() {
         this.networkGraph = new Graph();
         this.priorityQueue = new ReportPriorityQueue();
-        this.dbManager = new DatabaseManager();
         this.tankers = new ArrayList<>();
         this.isFloodMode = false;
     }
-    // Dual-Update: Saves Node to DB AND adds to Graph memory
+    // Adds a node to the graph
     public void addNode(Node node) {
-        dbManager.insertNode(node);
         networkGraph.addNode(node);
     }
-    // Dual-Update: Saves Pipe to DB AND adds to Graph memory
+    // Adds a pipe to the graph
     public void addPipe(Pipe pipe) {
-        dbManager.insertPipe(pipe);
         networkGraph.addPipe(pipe);
     }
-    // Dual-Update: Updates Pipe status in DB AND Graph memory
+    // Updates the pipe status in the graph
     public void togglePipeBurst(Pipe pipe, boolean isBurst) {
         pipe.setBurst(isBurst);
-        dbManager.updatePipeStatus(pipe.getId(), isBurst);
     }
     public void submitReport(Report report) {
         priorityQueue.addReport(report);

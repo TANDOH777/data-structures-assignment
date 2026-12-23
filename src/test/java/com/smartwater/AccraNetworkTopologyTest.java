@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class AccraNetworkTopologyTest {
     /**
      * Ensures all ten physical landmarks and both directional weights are present
-     * without opening or writing to the application's SQLite database.
+     * without building the service.
      */
     @Test
     void demoGraphContainsTenLocationsAndThirtyWeightedDirectedEdges() {
